@@ -41,98 +41,6 @@
     min-height: 100vh;
   }
 
-  /* ===== Сайдбар ===== */
-  .sidebar {
-    width: 232px;
-    flex-shrink: 0;
-    background: var(--panel);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    padding: 18px 0 24px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 20px 18px;
-  }
-
-  .brand-mark {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #22d3ee, #2dd4bf);
-    color: #071018;
-    font-weight: 800;
-    font-size: 13px;
-    letter-spacing: -0.5px;
-    box-shadow: 0 0 18px rgba(45, 212, 191, 0.35);
-  }
-
-  .brand-name {
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-  }
-
-  .nav-group {
-    padding: 10px 12px 4px;
-  }
-
-  .nav-caption {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--dim);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 10px 8px 6px;
-  }
-
-  .nav-caption::before {
-    content: "";
-    width: 3px;
-    height: 12px;
-    border-radius: 2px;
-    background: var(--teal);
-    opacity: 0.8;
-  }
-
-  .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 10px;
-    border-radius: 9px;
-    color: var(--muted);
-    font-size: 13px;
-    transition: background 0.15s, color 0.15s;
-  }
-
-  .nav-item:hover {
-    background: var(--panel-2);
-    color: var(--text);
-  }
-
-  .nav-item.active {
-    background: var(--teal-soft);
-    color: var(--teal);
-    box-shadow: inset 0 0 0 1px var(--teal-line);
-  }
-
-  .nav-icon {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-    opacity: 0.9;
-  }
-
   /* ===== Основная область ===== */
   .main {
     flex: 1;
@@ -324,8 +232,51 @@
     filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.35));
   }
 
-  @media (max-width: 900px) {
-    .sidebar { display: none; }
+  /* ===== Кнопка «Пользователи» ===== */
+  .users-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: var(--teal);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    border: 1px solid transparent;
+    animation: pulseTeal 1.8s ease-in-out infinite;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .users-link:hover {
+    background: var(--teal-soft);
+    border-color: var(--teal-line);
+    text-decoration: underline;
+  }
+
+  .users-link svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulseTeal {
+    0%, 100% {
+      opacity: 0.55;
+      text-shadow: 0 0 0 rgba(45, 212, 191, 0);
+    }
+    50% {
+      opacity: 1;
+      text-shadow: 0 0 16px rgba(45, 212, 191, 0.7);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .users-link { animation: none; opacity: 1; }
   }
 
   @media (max-width: 700px) {
@@ -337,6 +288,7 @@
     .hero-stat-value { font-size: 54px; gap: 8px; }
     .hero-stat-value small { font-size: 16px; padding-bottom: 6px; }
     .santa-hat { width: 40px; height: 40px; }
+    .users-link { font-size: 13px; }
   }
 
   @media (max-width: 420px) {
@@ -349,30 +301,6 @@
 </head>
 <body>
 <div class="app">
-  <!-- ===== Сайдбар ===== -->
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-mark">CF</div>
-      <div class="brand-name">CRAZYFAM</div>
-    </div>
-
-    <div class="nav-group">
-      <div class="nav-caption">Обзор</div>
-      <a class="nav-item active" href="index1.html">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/></svg>
-        Главная
-      </a>
-    </div>
-
-    <div class="nav-group">
-      <div class="nav-caption">Управление</div>
-      <a class="nav-item" href="users.html">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><path d="M16 11.5a3 3 0 1 0 0-6"/><path d="M17.5 19c-.2-1.6-.8-2.9-1.8-3.8 2.1.3 3.8 1.7 4.3 3.8"/></svg>
-        Пользователи
-      </a>
-    </div>
-  </aside>
-
   <!-- ===== Основная область ===== -->
   <div class="main">
     <div class="topbar">
@@ -423,6 +351,10 @@
           ${santaHat}
           ${fmt(summary.total)}<small>GiB</small>
         </div>
+        <a class="users-link" href="users.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><path d="M16 11.5a3 3 0 1 0 0-6"/><path d="M17.5 19c-.2-1.6-.8-2.9-1.8-3.8 2.1.3 3.8 1.7 4.3 3.8"/></svg>
+          Пользователи
+        </a>
       </div>
     </div>
   `;
