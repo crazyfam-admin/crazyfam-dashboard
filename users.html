@@ -30,7 +30,7 @@
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 14px;
+    font-size: 28px;
     line-height: 1.45;
   }
 
@@ -54,43 +54,37 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 12px 20px;
+    gap: 24px;
+    padding: 24px 40px;
     border-bottom: 1px solid var(--border);
     background: var(--panel);
-    min-height: 57px;
+    min-height: 114px;
   }
 
   .topbar-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 24px;
     min-width: 0;
     flex: 1;
   }
 
   .topbar-close {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
     border: 1px solid var(--border);
     background: var(--panel-2);
     color: var(--muted);
     display: grid;
     place-items: center;
-    font-size: 15px;
-  }
-
-  .topbar-title {
-    font-size: 15px;
-    font-weight: 600;
-    white-space: nowrap;
+    font-size: 30px;
   }
 
   .topbar-right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 16px;
     flex: 1;
     justify-content: flex-end;
   }
@@ -98,23 +92,23 @@
   .pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    height: 32px;
-    padding: 0 11px;
+    gap: 12px;
+    height: 64px;
+    padding: 0 22px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--panel-2);
     color: var(--muted);
-    font-size: 12px;
+    font-size: 24px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  .pill svg { width: 14px; height: 14px; }
+  .pill svg { width: 28px; height: 28px; }
 
   .pill.round {
-    width: 32px;
+    width: 64px;
     padding: 0;
     justify-content: center;
   }
@@ -134,7 +128,7 @@
     background: rgba(45, 212, 191, 0.2);
     border-color: var(--teal);
     color: #5eead4;
-    box-shadow: 0 0 14px rgba(45, 212, 191, 0.35);
+    box-shadow: 0 0 28px rgba(45, 212, 191, 0.35);
   }
 
   /* ===== Центральная кнопка в верхней панели ===== */
@@ -154,16 +148,16 @@
   .top-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 10px;
+    gap: 16px;
+    padding: 16px 28px;
+    border-radius: 20px;
     color: var(--teal);
-    font-size: 14px;
+    font-size: 28px;
     font-weight: 700;
     letter-spacing: 0.02em;
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
     border: 1px solid transparent;
     animation: pulseTeal 1.8s ease-in-out infinite;
     transition: background 0.15s, border-color 0.15s;
@@ -177,8 +171,8 @@
   }
 
   .top-link svg {
-    width: 16px;
-    height: 16px;
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
   }
 
@@ -189,7 +183,7 @@
     }
     50% {
       opacity: 1;
-      text-shadow: 0 0 16px rgba(45, 212, 191, 0.7);
+      text-shadow: 0 0 32px rgba(45, 212, 191, 0.7);
     }
   }
 
@@ -199,7 +193,7 @@
 
   /* Контент */
   .content {
-    padding: 18px 20px 40px;
+    padding: 36px 40px 80px;
     flex: 1;
   }
 
@@ -207,22 +201,22 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 24px;
+    margin-bottom: 28px;
   }
 
   .content-title {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 17px;
+    gap: 20px;
+    font-size: 34px;
     font-weight: 700;
   }
 
   .content-title .badge-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
     background: var(--teal-soft);
     border: 1px solid var(--teal-line);
     display: grid;
@@ -230,39 +224,12 @@
     color: var(--teal);
   }
 
-  .content-title .badge-icon svg { width: 16px; height: 16px; }
-
-  .toolbar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .icon-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--panel-2);
-    color: var(--muted);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: border-color 0.15s, color 0.15s, background 0.15s;
-  }
-
-  .icon-btn:hover {
-    border-color: var(--teal-line);
-    color: var(--teal);
-    background: var(--teal-soft);
-  }
-
-  .icon-btn svg { width: 15px; height: 15px; }
+  .content-title .badge-icon svg { width: 32px; height: 32px; }
 
   /* ===== Таблица ===== */
   .table-wrap {
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 24px;
     background: var(--panel);
     overflow-x: auto;
   }
@@ -271,17 +238,17 @@
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    min-width: 420px;
+    min-width: 840px;
   }
 
   thead th {
     text-align: left;
-    font-size: 11px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--muted);
-    padding: 12px 12px 10px;
+    padding: 24px 24px 20px;
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
   }
@@ -289,10 +256,10 @@
   thead th .sort {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
   }
 
-  thead th .sort svg { width: 11px; height: 11px; opacity: 0.7; }
+  thead th .sort svg { width: 22px; height: 22px; opacity: 0.7; }
 
   tbody tr {
     border-bottom: 1px solid var(--border-soft);
@@ -304,18 +271,18 @@
   tbody tr:hover { background: rgba(45, 212, 191, 0.04); }
 
   tbody td {
-    padding: 12px 12px;
+    padding: 24px 24px;
     vertical-align: middle;
   }
 
   .cell-check {
-    width: 34px;
+    width: 68px;
   }
 
   .check {
-    width: 15px;
-    height: 15px;
-    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--panel-2);
     display: inline-block;
@@ -324,23 +291,23 @@
   .user-cell {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 18px;
     min-width: 0;
   }
 
   .status-dot {
-    width: 7px;
-    height: 7px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
     flex-shrink: 0;
     background: var(--green);
     color: var(--green);
-    box-shadow: 0 0 8px currentColor;
+    box-shadow: 0 0 16px currentColor;
   }
 
   .user-name {
     font-weight: 600;
-    font-size: 13.5px;
+    font-size: 27px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -348,7 +315,7 @@
 
   .traffic-number {
     font-variant-numeric: tabular-nums;
-    font-size: 13.5px;
+    font-size: 27px;
     font-weight: 600;
     color: var(--text);
     white-space: nowrap;
@@ -357,14 +324,14 @@
   .traffic-number small {
     color: var(--muted);
     font-weight: 500;
-    font-size: 12px;
-    margin-left: 3px;
+    font-size: 24px;
+    margin-left: 6px;
   }
 
   /* ===== Страница пользователя ===== */
   .user-panel {
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 24px;
     background: var(--panel);
     overflow: hidden;
   }
@@ -373,8 +340,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
-    padding: 22px 18px 20px;
+    gap: 28px;
+    padding: 44px 36px 40px;
     border-bottom: 1px solid var(--border);
     text-align: center;
   }
@@ -382,24 +349,24 @@
   .user-panel-title {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 24px;
   }
 
   .avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
+    width: 80px;
+    height: 80px;
+    border-radius: 22px;
     background: var(--teal-soft);
     border: 1px solid var(--teal-line);
     color: var(--teal);
     display: grid;
     place-items: center;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 30px;
   }
 
   .user-panel-name {
-    font-size: 18px;
+    font-size: 36px;
     font-weight: 700;
   }
 
@@ -409,45 +376,45 @@
   }
 
   .user-panel-total .label {
-    font-size: 10px;
+    font-size: 20px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--dim);
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
 
   .user-panel-total .value {
-    font-size: 64px;
+    font-size: 128px;
     font-weight: 800;
     color: var(--teal);
     font-variant-numeric: tabular-nums;
     line-height: 1;
     letter-spacing: -0.03em;
-    text-shadow: 0 0 28px rgba(45, 212, 191, 0.28);
+    text-shadow: 0 0 56px rgba(45, 212, 191, 0.28);
   }
 
   .user-panel-total .value small {
-    font-size: 20px;
+    font-size: 40px;
     color: var(--muted);
     font-weight: 600;
-    margin-left: 6px;
-    vertical-align: 6px;
+    margin-left: 12px;
+    vertical-align: 12px;
   }
 
   /* ===== Страны (без полос) ===== */
   .country-list {
-    padding: 10px 18px 16px;
+    padding: 20px 36px 32px;
     display: grid;
-    gap: 2px;
+    gap: 4px;
   }
 
   .country-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    padding: 10px 2px;
+    gap: 28px;
+    padding: 20px 4px;
     border-bottom: 1px solid var(--border-soft);
   }
 
@@ -456,20 +423,20 @@
   .country-label {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 13.5px;
+    gap: 20px;
+    font-size: 27px;
     font-weight: 600;
     white-space: nowrap;
   }
 
   .flag {
-    width: 20px;
-    height: 14px;
-    border-radius: 2px;
+    width: 40px;
+    height: 28px;
+    border-radius: 4px;
     overflow: hidden;
     flex-shrink: 0;
     display: inline-grid;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.08);
   }
 
   .flag svg { width: 100%; height: 100%; display: block; }
@@ -477,7 +444,7 @@
   .country-value {
     text-align: right;
     font-variant-numeric: tabular-nums;
-    font-size: 14px;
+    font-size: 28px;
     color: var(--muted);
     white-space: nowrap;
   }
@@ -488,20 +455,89 @@
   }
 
   .empty-note {
-    padding: 18px;
+    padding: 36px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 26px;
   }
 
-  @media (max-width: 700px) {
-    .content { padding: 14px 12px 30px; }
-    .topbar { padding: 10px 12px; }
-    .topbar-title { display: none; }
-    .top-link { font-size: 13px; padding: 7px 10px; }
-    .user-panel-total .value { font-size: 46px; }
-    .user-panel-total .value small { font-size: 15px; vertical-align: 4px; }
-    .country-label { font-size: 12.5px; gap: 8px; }
-    .country-value { font-size: 13px; }
+  @media (max-width: 900px) {
+    html, body { font-size: 20px; }
+    .content { padding: 24px 20px 60px; }
+    .topbar { padding: 20px 24px; min-height: 96px; }
+    .topbar-close { width: 52px; height: 52px; font-size: 26px; }
+    .pill.round { width: 52px; }
+    .pill svg { width: 24px; height: 24px; }
+    .top-link { font-size: 24px; padding: 14px 22px; }
+    .top-link svg { width: 26px; height: 26px; }
+
+    .content-title { font-size: 28px; }
+    .content-title .badge-icon { width: 52px; height: 52px; }
+    .content-title .badge-icon svg { width: 26px; height: 26px; }
+
+    thead th { font-size: 18px; padding: 18px 18px 14px; }
+    thead th .sort svg { width: 18px; height: 18px; }
+    tbody td { padding: 18px 18px; }
+    .cell-check { width: 54px; }
+    .check { width: 24px; height: 24px; }
+    .user-cell { gap: 14px; }
+    .status-dot { width: 12px; height: 12px; }
+    .user-name { font-size: 22px; }
+    .traffic-number { font-size: 22px; }
+    .traffic-number small { font-size: 20px; }
+
+    .user-panel-head { padding: 36px 24px 32px; gap: 22px; }
+    .avatar { width: 64px; height: 64px; font-size: 24px; border-radius: 18px; }
+    .user-panel-name { font-size: 30px; }
+    .user-panel-total .label { font-size: 16px; }
+    .user-panel-total .value { font-size: 96px; }
+    .user-panel-total .value small { font-size: 30px; vertical-align: 9px; }
+    .country-list { padding: 16px 24px 26px; }
+    .country-row { gap: 22px; padding: 16px 4px; }
+    .country-label { font-size: 22px; gap: 16px; }
+    .flag { width: 32px; height: 22px; }
+    .country-value { font-size: 23px; }
+  }
+
+  @media (max-width: 600px) {
+    html, body { font-size: 16px; }
+    .content { padding: 18px 14px 48px; }
+    .topbar { padding: 14px 16px; min-height: 76px; }
+    .topbar-close { width: 42px; height: 42px; font-size: 22px; border-radius: 12px; }
+    .pill.round { width: 42px; }
+    .pill svg { width: 20px; height: 20px; }
+    .top-link { font-size: 18px; padding: 10px 14px; gap: 10px; border-radius: 14px; }
+    .top-link svg { width: 20px; height: 20px; }
+
+    .content-title { font-size: 24px; }
+    .content-title .badge-icon { width: 42px; height: 42px; border-radius: 12px; }
+    .content-title .badge-icon svg { width: 22px; height: 22px; }
+
+    .table-wrap { border-radius: 16px; }
+    table { min-width: 560px; }
+    thead th { font-size: 14px; padding: 14px 12px 10px; }
+    thead th .sort svg { width: 14px; height: 14px; }
+    tbody td { padding: 14px 12px; }
+    .cell-check { width: 42px; }
+    .check { width: 18px; height: 18px; }
+    .user-cell { gap: 10px; }
+    .status-dot { width: 9px; height: 9px; }
+    .user-name { font-size: 18px; }
+    .traffic-number { font-size: 18px; }
+    .traffic-number small { font-size: 16px; }
+
+    .user-panel { border-radius: 16px; }
+    .user-panel-head { padding: 28px 16px 24px; gap: 18px; }
+    .avatar { width: 52px; height: 52px; font-size: 20px; border-radius: 14px; }
+    .user-panel-name { font-size: 24px; }
+    .user-panel-total .label { font-size: 12px; }
+    .user-panel-total .value { font-size: 72px; }
+    .user-panel-total .value small { font-size: 22px; vertical-align: 6px; }
+    .country-list { padding: 12px 16px 20px; }
+    .country-row { gap: 16px; padding: 12px 2px; }
+    .country-label { font-size: 18px; gap: 12px; }
+    .flag { width: 26px; height: 18px; }
+    .country-value { font-size: 18px; }
+    .empty-note { padding: 24px 16px; font-size: 18px; }
   }
 </style>
 </head>
@@ -512,7 +548,6 @@
     <div class="topbar">
       <div class="topbar-left">
         <div class="topbar-close">✕</div>
-        <div class="topbar-title" id="topbarTitle">Пользователи</div>
       </div>
 
       <div class="topbar-center" id="topbarCenter"></div>
@@ -574,7 +609,6 @@
 
   const app = document.getElementById("app");
   const topbarCenter = document.getElementById("topbarCenter");
-  const topbarTitle = document.getElementById("topbarTitle");
 
   function escapeHtml(str) {
     return String(str)
@@ -614,11 +648,6 @@
           </span>
           Пользователи
         </div>
-        <div class="toolbar">
-          <span class="icon-btn" title="Закладки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg></span>
-          <span class="icon-btn" title="Обновить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span>
-          <span class="icon-btn" title="Добавить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
-        </div>
       </div>
 
       <div class="table-wrap">
@@ -627,7 +656,7 @@
             <tr>
               <th class="cell-check"></th>
               <th><span class="sort">Пользователь <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></span></th>
-              <th><span class="sort">Израсходовано <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></span></th>
+              <th><span class="sort">Трафик <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></span></th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -635,7 +664,6 @@
       </div>
     `;
 
-    topbarTitle.textContent = "Пользователи";
     topbarCenter.innerHTML = `
       <a class="top-link" href="index.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/></svg>
@@ -684,7 +712,6 @@
       </div>
     `;
 
-    topbarTitle.textContent = user.name;
     topbarCenter.innerHTML = `
       <a class="top-link" href="users.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
