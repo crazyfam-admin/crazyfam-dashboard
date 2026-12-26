@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRAZYFAM — Главная</title>
+<style>
+  :root {
+    --bg: #0b1017;
+    --panel: #111821;
+    --panel-2: #151e29;
+    --border: #1f2a38;
+    --border-soft: #18222e;
+    --text: #e6edf5;
+    --muted: #7d8b9c;
+    --dim: #556273;
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.12);
+    --teal-line: rgba(45, 212, 191, 0.45);
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.12);
+    --red: #ef4444;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .app {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ===== Сайдбар ===== */
+  .sidebar {
+    width: 232px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 0 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 18px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #22d3ee, #2dd4bf);
+    color: #071018;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: -0.5px;
+    box-shadow: 0 0 18px rgba(45, 212, 191, 0.35);
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .nav-group {
+    padding: 10px 12px 4px;
+  }
+
+  .nav-caption {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--dim);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 8px 6px;
+  }
+
+  .nav-caption::before {
+    content: "";
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--teal);
+    opacity: 0.8;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 13px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .nav-item:hover {
+    background: var(--panel-2);
+    color: var(--text);
+  }
+
+  .nav-item.active {
+    background: var(--teal-soft);
+    color: var(--teal);
+    box-shadow: inset 0 0 0 1px var(--teal-line);
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: 0.9;
+  }
+
+  /* ===== Основная область ===== */
+  .main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .topbar-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+  }
+
+  .topbar-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .pill svg { width: 14px; height: 14px; }
+
+  .pill.round {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .pill.accent {
+    border-color: var(--teal-line);
+    color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  .pill.tg-link {
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+
+  .pill.tg-link:hover {
+    background: rgba(45, 212, 191, 0.2);
+    border-color: var(--teal);
+    color: #5eead4;
+    box-shadow: 0 0 14px rgba(45, 212, 191, 0.35);
+  }
+
+  /* Контент */
+  .content {
+    padding: 18px 20px 40px;
+    flex: 1;
+  }
+
+  /* ===== Карточка главной ===== */
+  .hero-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+    padding: 44px 26px 46px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, #22c55e, #2dd4bf, transparent);
+    opacity: 0.85;
+  }
+
+  .hero-title {
+    margin: 0 0 8px;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .hero-title .accent {
+    color: var(--teal);
+  }
+
+  .hero-subtitle {
+    margin: 0 0 32px;
+    color: var(--teal);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-shadow: 0 0 18px rgba(45, 212, 191, 0.25);
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 18px 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel-2);
+    margin: 0 auto;
+    max-width: 760px;
+  }
+
+  .hero-stat-label {
+    color: var(--dim);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-stat-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 86px;
+    font-weight: 800;
+    color: var(--teal);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-shadow: 0 0 34px rgba(45, 212, 191, 0.28);
+  }
+
+  .hero-stat-value small {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 6px;
+    align-self: flex-end;
+    padding-bottom: 10px;
+  }
+
+  .santa-hat {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    margin-right: -6px;
+    transform: rotate(-8deg);
+    filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.35));
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+  }
+
+  @media (max-width: 700px) {
+    .content { padding: 14px 12px 30px; }
+    .topbar { padding: 10px 12px; }
+    .hero-card { padding: 30px 16px 32px; }
+    .hero-title { font-size: 24px; }
+    .hero-subtitle { font-size: 19px; margin-bottom: 22px; }
+    .hero-stat-value { font-size: 54px; gap: 8px; }
+    .hero-stat-value small { font-size: 16px; padding-bottom: 6px; }
+    .santa-hat { width: 40px; height: 40px; }
+  }
+
+  @media (max-width: 420px) {
+    .hero-title { font-size: 20px; }
+    .hero-subtitle { font-size: 16px; }
+    .hero-stat-value { font-size: 42px; }
+    .santa-hat { width: 32px; height: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ===== Сайдбар ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CF</div>
+      <div class="brand-name">CRAZYFAM</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-caption">Обзор</div>
+      <a class="nav-item active" href="index1.html">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/></svg>
+        Главная
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-caption">Управление</div>
+      <a class="nav-item" href="users.html">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><path d="M16 11.5a3 3 0 1 0 0-6"/><path d="M17.5 19c-.2-1.6-.8-2.9-1.8-3.8 2.1.3 3.8 1.7 4.3 3.8"/></svg>
+        Пользователи
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===== Основная область ===== -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-close">✕</div>
+        <div class="topbar-title">Главная</div>
+      </div>
+      <div class="topbar-right">
+        <a class="pill round accent tg-link" href="https://t.me/Ilia_Egorow" target="_blank" rel="noopener noreferrer" title="Telegram: @Ilia_Egorow">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2.9 11.7c-1 .4-1 1.8.1 2.1l4.3 1.3 1.6 5c.3.9 1.4 1.1 2 .4l2.3-2.3 4.3 3.2c.8.6 1.9.1 2.1-.9l3-14.2c.2-1-.8-1.9-1.1-1.8Z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="content" id="app"></div>
+  </div>
+</div>
+
+<script>
+  const summary = {
+    total: 848.82,
+    startDate: "08 октября 2026 г."
+  };
+
+  function fmt(n) {
+    return Number(n.toFixed(2)).toString();
+  }
+
+  const santaHat = `
+    <svg class="santa-hat" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M10 44 C14 20, 38 8, 52 20 C58 25, 58 34, 54 42 L10 44 Z" fill="#e11d2e"/>
+      <path d="M8 44 C8 40, 14 38, 22 38 L48 38 C56 38, 58 41, 58 44 C58 48, 50 50, 40 50 L22 50 C13 50, 8 48, 8 44 Z" fill="#ffffff"/>
+      <path d="M20 35 C24 22, 38 15, 47 20" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="53" cy="19" r="6" fill="#ffffff"/>
+    </svg>
+  `;
+
+  const app = document.getElementById("app");
+
+  app.innerHTML = `
+    <div class="hero-card">
+      <h1 class="hero-title">Наш <span class="accent">CRAZYFAM</span></h1>
+      <p class="hero-subtitle">Итоги 2026 г.</p>
+
+      <div class="hero-stat">
+        <div class="hero-stat-label">Общий трафик с ${summary.startDate} (дата старта)</div>
+        <div class="hero-stat-value">
+          ${santaHat}
+          ${fmt(summary.total)}<small>GiB</small>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.title = "CRAZYFAM — Главная";
+</script>
+</body>
+</html>

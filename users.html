@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRAZYFAM — Пользователи</title>
+<style>
+  :root {
+    --bg: #0b1017;
+    --panel: #111821;
+    --panel-2: #151e29;
+    --border: #1f2a38;
+    --border-soft: #18222e;
+    --text: #e6edf5;
+    --muted: #7d8b9c;
+    --dim: #556273;
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.12);
+    --teal-line: rgba(45, 212, 191, 0.45);
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.12);
+    --red: #ef4444;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .app {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ===== Сайдбар ===== */
+  .sidebar {
+    width: 232px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 0 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 18px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #22d3ee, #2dd4bf);
+    color: #071018;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: -0.5px;
+    box-shadow: 0 0 18px rgba(45, 212, 191, 0.35);
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .nav-group {
+    padding: 10px 12px 4px;
+  }
+
+  .nav-caption {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--dim);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 8px 6px;
+  }
+
+  .nav-caption::before {
+    content: "";
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--teal);
+    opacity: 0.8;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 13px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .nav-item:hover {
+    background: var(--panel-2);
+    color: var(--text);
+  }
+
+  .nav-item.active {
+    background: var(--teal-soft);
+    color: var(--teal);
+    box-shadow: inset 0 0 0 1px var(--teal-line);
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: 0.9;
+  }
+
+  /* ===== Основная область ===== */
+  .main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .topbar-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+  }
+
+  .topbar-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .pill svg { width: 14px; height: 14px; }
+
+  .pill.round {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .pill.accent {
+    border-color: var(--teal-line);
+    color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  .pill.tg-link {
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+
+  .pill.tg-link:hover {
+    background: rgba(45, 212, 191, 0.2);
+    border-color: var(--teal);
+    color: #5eead4;
+    box-shadow: 0 0 14px rgba(45, 212, 191, 0.35);
+  }
+
+  /* Контент */
+  .content {
+    padding: 18px 20px 40px;
+    flex: 1;
+  }
+
+  .content-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .content-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .content-title .badge-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-line);
+    display: grid;
+    place-items: center;
+    color: var(--teal);
+  }
+
+  .content-title .badge-icon svg { width: 16px; height: 16px; }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--teal-line);
+    color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  .icon-btn svg { width: 15px; height: 15px; }
+
+  /* ===== Таблица ===== */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    min-width: 520px;
+  }
+
+  thead th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  thead th .sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  thead th .sort svg { width: 11px; height: 11px; opacity: 0.7; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border-soft);
+    transition: background 0.12s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody tr:hover { background: rgba(45, 212, 191, 0.04); }
+
+  tbody td {
+    padding: 12px 12px;
+    vertical-align: middle;
+  }
+
+  .cell-check {
+    width: 34px;
+  }
+
+  .check {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    display: inline-block;
+  }
+
+  .user-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--green);
+    color: var(--green);
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  .user-name {
+    font-weight: 600;
+    font-size: 13.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .status-badge svg { width: 12px; height: 12px; }
+
+  .traffic-number {
+    font-variant-numeric: tabular-nums;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .traffic-number small {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 12px;
+    margin-left: 3px;
+  }
+
+  /* ===== Страница пользователя ===== */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .back-link:hover { text-decoration: underline; }
+
+  .user-panel {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  .user-panel-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 18px 20px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .user-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-line);
+    color: var(--teal);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .user-panel-name {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .user-panel-total {
+    text-align: center;
+    width: 100%;
+  }
+
+  .user-panel-total .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+
+  .user-panel-total .value {
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--teal);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-shadow: 0 0 28px rgba(45, 212, 191, 0.28);
+  }
+
+  .user-panel-total .value small {
+    font-size: 20px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-left: 6px;
+    vertical-align: 6px;
+  }
+
+  /* ===== Страны (без полос) ===== */
+  .country-list {
+    padding: 10px 18px 16px;
+    display: grid;
+    gap: 2px;
+  }
+
+  .country-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .country-row:last-child { border-bottom: none; }
+
+  .country-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .flag {
+    width: 20px;
+    height: 14px;
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: inline-grid;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+  }
+
+  .flag svg { width: 100%; height: 100%; display: block; }
+
+  .country-value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .country-value strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .empty-note {
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .content { padding: 14px 12px 30px; }
+    .topbar { padding: 10px 12px; }
+    .user-panel-total .value { font-size: 46px; }
+    .user-panel-total .value small { font-size: 15px; vertical-align: 4px; }
+    .country-label { font-size: 12.5px; gap: 8px; }
+    .country-value { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ===== Сайдбар ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CF</div>
+      <div class="brand-name">CRAZYFAM</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-caption">Обзор</div>
+      <a class="nav-item" href="index.html">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/></svg>
+        Главная
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-caption">Управление</div>
+      <a class="nav-item active" href="#/">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><path d="M16 11.5a3 3 0 1 0 0-6"/><path d="M17.5 19c-.2-1.6-.8-2.9-1.8-3.8 2.1.3 3.8 1.7 4.3 3.8"/></svg>
+        Пользователи
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===== Основная область ===== -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-close">✕</div>
+        <div class="topbar-title">Пользователи</div>
+      </div>
+      <div class="topbar-right">
+        <a class="pill round accent tg-link" href="https://t.me/Ilia_Egorow" target="_blank" rel="noopener noreferrer" title="Telegram: @Ilia_Egorow">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2.9 11.7c-1 .4-1 1.8.1 2.1l4.3 1.3 1.6 5c.3.9 1.4 1.1 2 .4l2.3-2.3 4.3 3.2c.8.6 1.9.1 2.1-.9l3-14.2c.2-1-.8-1.9-1.1-1.8Z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="content" id="app"></div>
+  </div>
+</div>
+
+<script>
+  // ===== Данные из Traffic.xls =====
+  const users = [
+    { name: "My_Iphone", total: 11.19, countries: { Fin: 3.2, Germ: 2.86, Neth: 2.67, Swed: 1.93, Latvia: 0.33, Lithuania: 0.2 } },
+    { name: "Svetochka", total: 197.98, countries: { Fin: 52.25, Germ: 12.57, Neth: 104.63, Swed: 27.84, Latvia: 0, Lithuania: 0.69 } },
+    { name: "Arina_Iphone", total: 113.6, countries: { Fin: 2.11, Germ: 6.54, Neth: 13.75, Swed: 91.2, Latvia: 0, Lithuania: 0 } },
+    { name: "Polina_Iphone", total: 40.25, countries: { Fin: 5.34, Germ: 9.08, Neth: 15.74, Swed: 8.71, Latvia: 1.38, Lithuania: 0 } },
+    { name: "Arina_mac", total: 56.41, countries: { Fin: 0, Germ: 0.46, Neth: 0, Swed: 55.95, Latvia: 0, Lithuania: 0 } },
+    { name: "Polina_mac", total: 23.92, countries: { Fin: 0.781, Germ: 10.42, Neth: 4.56, Swed: 7.4, Latvia: 0.795, Lithuania: 0 } },
+    { name: "Arina_tablet", total: 0, countries: { Fin: 0, Germ: 0, Neth: 0, Swed: 0, Latvia: 0, Lithuania: 0 } },
+    { name: "Polina_tablet", total: 161.34, countries: { Fin: 87.41, Germ: 40.83, Neth: 33.07, Swed: 0, Latvia: 0, Lithuania: 0 } },
+    { name: "Kirill", total: 61.88, countries: { Fin: 1.2, Germ: 5.28, Neth: 41.48, Swed: 13.91, Latvia: 0, Lithuania: 0 } },
+    { name: "Natalya", total: 80.54, countries: { Fin: 15.39, Germ: 7.45, Neth: 48.92, Swed: 8.49, Latvia: 0, Lithuania: 0.3 } },
+    { name: "Sergey", total: 26.81, countries: { Fin: 4.43, Germ: 5.29, Neth: 0.13, Swed: 16.96, Latvia: 0, Lithuania: 0 } }
+  ];
+
+  const countries = {
+    Fin: { label: "Финляндия", flag: flagFinland },
+    Germ: { label: "Германия", flag: flagGermany },
+    Neth: { label: "Нидерланды", flag: flagNetherlands },
+    Swed: { label: "Швеция", flag: flagSweden },
+    Latvia: { label: "Латвия", flag: flagLatvia },
+    Lithuania: { label: "Литва", flag: flagLithuania }
+  };
+
+  function flagFinland() {
+    return `<svg viewBox="0 0 18 13"><rect width="18" height="13" fill="#fff"/><rect x="5" width="3" height="13" fill="#003580"/><rect y="5" width="18" height="3" fill="#003580"/></svg>`;
+  }
+  function flagGermany() {
+    return `<svg viewBox="0 0 18 13"><rect width="18" height="4.33" fill="#000"/><rect y="4.33" width="18" height="4.34" fill="#dd0000"/><rect y="8.67" width="18" height="4.33" fill="#ffce00"/></svg>`;
+  }
+  function flagNetherlands() {
+    return `<svg viewBox="0 0 18 13"><rect width="18" height="4.33" fill="#ae1c28"/><rect y="4.33" width="18" height="4.34" fill="#fff"/><rect y="8.67" width="18" height="4.33" fill="#21468b"/></svg>`;
+  }
+  function flagSweden() {
+    return `<svg viewBox="0 0 18 13"><rect width="18" height="13" fill="#006aa7"/><rect x="5" width="3" height="13" fill="#fecc00"/><rect y="5" width="18" height="3" fill="#fecc00"/></svg>`;
+  }
+  function flagLatvia() {
+    return `<svg viewBox="0 0 18 13"><rect width="18" height="13" fill="#9e3039"/><rect y="5.2" width="18" height="2.6" fill="#fff"/></svg>`;
+  }
+  function flagLithuania() {
+    return `<svg viewBox="0 0 18 13"><rect width="18" height="4.33" fill="#fdb913"/><rect y="4.33" width="18" height="4.34" fill="#006a44"/><rect y="8.67" width="18" height="4.33" fill="#c1272d"/></svg>`;
+  }
+
+  const app = document.getElementById("app");
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmt(n) {
+    return Number(n.toFixed(3)).toString();
+  }
+
+  // ===== Список пользователей =====
+  function renderList() {
+    const rows = users.map(u => `
+      <tr>
+        <td class="cell-check"><span class="check"></span></td>
+        <td>
+          <a class="user-cell" href="#user/${encodeURIComponent(u.name)}">
+            <span class="status-dot"></span>
+            <span class="user-name">${escapeHtml(u.name)}</span>
+          </a>
+        </td>
+        <td>
+          <span class="status-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg>
+            ACTIVE
+          </span>
+        </td>
+        <td>
+          <div class="traffic-number">${fmt(u.total)}<small>Gb</small></div>
+        </td>
+      </tr>
+    `).join("");
+
+    app.innerHTML = `
+      <div class="content-head">
+        <div class="content-title">
+          <span class="badge-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><path d="M16 11.5a3 3 0 1 0 0-6"/><path d="M17.5 19c-.2-1.6-.8-2.9-1.8-3.8 2.1.3 3.8 1.7 4.3 3.8"/></svg>
+          </span>
+          Пользователи
+        </div>
+        <div class="toolbar">
+          <span class="icon-btn" title="Закладки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg></span>
+          <span class="icon-btn" title="Обновить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span>
+          <span class="icon-btn" title="Добавить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="cell-check"></th>
+              <th><span class="sort">Пользователь <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></span></th>
+              <th>Статус</th>
+              <th><span class="sort">Израсходовано <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></span></th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+    document.title = "CRAZYFAM — Пользователи";
+  }
+
+  // ===== Страница пользователя =====
+  function renderUser(name) {
+    const user = users.find(u => u.name === name);
+    if (!user) { renderList(); return; }
+
+    const any = Object.values(user.countries).some(v => v > 0);
+
+    const rows = Object.entries(user.countries).map(([code, val]) => {
+      const c = countries[code];
+      return `
+        <div class="country-row">
+          <div class="country-label">
+            <span class="flag">${c.flag()}</span>
+            ${c.label}
+          </div>
+          <div class="country-value"><strong>${fmt(val)}</strong> Gb</div>
+        </div>
+      `;
+    }).join("");
+
+    app.innerHTML = `
+      <a class="back-link" href="#/">← Все пользователи</a>
+      <div class="user-panel">
+        <div class="user-panel-head">
+          <div class="user-panel-title">
+            <div class="avatar">${escapeHtml(user.name.slice(0, 2).toUpperCase())}</div>
+            <div>
+              <div class="user-panel-name">${escapeHtml(user.name)}</div>
+            </div>
+          </div>
+          <div class="user-panel-total">
+            <div class="label">Всего трафика</div>
+            <div class="value">${fmt(user.total)}<small>Gb</small></div>
+          </div>
+        </div>
+        ${any ? `<div class="country-list">${rows}</div>` : `<div class="empty-note">Трафик не зафиксирован</div>`}
+      </div>
+    `;
+    document.title = `${user.name} — CRAZYFAM`;
+  }
+
+  function router() {
+    const hash = window.location.hash || "#/";
+    const m = hash.match(/^#user\/(.+)$/);
+    if (m) {
+      renderUser(decodeURIComponent(m[1]));
+    } else {
+      renderList();
+    }
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", router);
+  router();
+</script>
+</body>
+</html>
