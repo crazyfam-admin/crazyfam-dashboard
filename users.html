@@ -238,7 +238,7 @@
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    min-width: 840px;
+    min-width: 760px;
   }
 
   thead th {
@@ -275,19 +275,6 @@
     vertical-align: middle;
   }
 
-  .cell-check {
-    width: 68px;
-  }
-
-  .check {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--panel-2);
-    display: inline-block;
-  }
-
   .user-cell {
     display: flex;
     align-items: center;
@@ -307,7 +294,7 @@
 
   .user-name {
     font-weight: 600;
-    font-size: 27px;
+    font-size: 36.5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -315,7 +302,7 @@
 
   .traffic-number {
     font-variant-numeric: tabular-nums;
-    font-size: 27px;
+    font-size: 40.5px;
     font-weight: 600;
     color: var(--text);
     white-space: nowrap;
@@ -324,8 +311,8 @@
   .traffic-number small {
     color: var(--muted);
     font-weight: 500;
-    font-size: 24px;
-    margin-left: 6px;
+    font-size: 34px;
+    margin-left: 8px;
   }
 
   /* ===== Страница пользователя ===== */
@@ -477,13 +464,11 @@
     thead th { font-size: 18px; padding: 18px 18px 14px; }
     thead th .sort svg { width: 18px; height: 18px; }
     tbody td { padding: 18px 18px; }
-    .cell-check { width: 54px; }
-    .check { width: 24px; height: 24px; }
     .user-cell { gap: 14px; }
     .status-dot { width: 12px; height: 12px; }
-    .user-name { font-size: 22px; }
-    .traffic-number { font-size: 22px; }
-    .traffic-number small { font-size: 20px; }
+    .user-name { font-size: 30px; }
+    .traffic-number { font-size: 33px; }
+    .traffic-number small { font-size: 26px; }
 
     .user-panel-head { padding: 36px 24px 32px; gap: 22px; }
     .avatar { width: 64px; height: 64px; font-size: 24px; border-radius: 18px; }
@@ -513,17 +498,15 @@
     .content-title .badge-icon svg { width: 22px; height: 22px; }
 
     .table-wrap { border-radius: 16px; }
-    table { min-width: 560px; }
+    table { min-width: 520px; }
     thead th { font-size: 14px; padding: 14px 12px 10px; }
     thead th .sort svg { width: 14px; height: 14px; }
     tbody td { padding: 14px 12px; }
-    .cell-check { width: 42px; }
-    .check { width: 18px; height: 18px; }
     .user-cell { gap: 10px; }
     .status-dot { width: 9px; height: 9px; }
-    .user-name { font-size: 18px; }
-    .traffic-number { font-size: 18px; }
-    .traffic-number small { font-size: 16px; }
+    .user-name { font-size: 24px; }
+    .traffic-number { font-size: 27px; }
+    .traffic-number small { font-size: 22px; }
 
     .user-panel { border-radius: 16px; }
     .user-panel-head { padding: 28px 16px 24px; gap: 18px; }
@@ -627,7 +610,6 @@
   function renderList() {
     const rows = users.map(u => `
       <tr>
-        <td class="cell-check"><span class="check"></span></td>
         <td>
           <a class="user-cell" href="#user/${encodeURIComponent(u.name)}">
             <span class="status-dot"></span>
@@ -654,7 +636,6 @@
         <table>
           <thead>
             <tr>
-              <th class="cell-check"></th>
               <th><span class="sort">Пользователь <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></span></th>
               <th><span class="sort">Трафик <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></span></th>
             </tr>
